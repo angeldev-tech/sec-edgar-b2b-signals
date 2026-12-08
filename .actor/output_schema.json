@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR B2B Signals Output",
+  "properties": {
+    "signals": {
+      "type": "string",
+      "title": "B2B Signal Records Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
