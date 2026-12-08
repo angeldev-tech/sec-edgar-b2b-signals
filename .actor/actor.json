@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-b2b-signals",
+  "title": "SEC EDGAR Form D & 8-K B2B Funding & Trigger Signals (+ MCP Server)",
+  "description": "Production B2B intelligence Apify Actor and MCP Server extracting SEC EDGAR Form D private placements (funding amounts, executives, industry) and Form 8-K material corporate events (M&A, leadership changes, contracts) using official SEC JSON/XML APIs.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "categories": [
+    "BUSINESS",
+    "LEAD_GENERATION",
+    "MCP_SERVER",
+    "FINANCE"
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": {
+      "actor-start": {
+        "title": "Actor Run Start",
+        "description": "Flat fee per actor run initialization",
+        "priceUsd": 0.005
+      },
+      "signal-record": {
+        "title": "Parsed B2B Signal Record",
+        "description": "Fee per normalized Form D or 8-K B2B trigger record emitted",
+        "priceUsd": 0.004
+      }
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
